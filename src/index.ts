@@ -26,7 +26,7 @@ interface CommandContext {
 export function apply(ctx: CommandContext, config?: unknown): void {
   const dispose = ctx.commands.register({
     name: 'task-console',
-    description: "A live timeline of the current task: step, spend, tool results, anomalies and next step — pause, inject, retry or terminate from one place.",
+    description: "A read-only live timeline of the current task: step, spend, tool results, anomalies and next step — see what is happening without changing it.",
     input: { hint: '[--json]' },
     handler: ({ agent, rawInput }) => {
       try {

@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-task-console",
-  "version": "0.1.0",
-  "description": "DSH plugin: A live timeline of the current task: step, spend, tool results, anomalies and next step — pause, inject, retry or terminate from one place.",
+  "version": "0.1.1",
+  "description": "DSH plugin: A read-only live timeline of the current task: step, spend, tool results, anomalies and next step — see what is happening without changing it.",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",

@@ -39,7 +39,7 @@ export function analyze(events: readonly unknown[]): any {
     tokens,
     lastEvent: last ? last.type : '(none)',
     tail: timeline.slice(-12),
-    controls: ['pause', 'inject', 'retry-current', 'terminate'],
+    readOnly: true,
   }
 }
 
@@ -48,6 +48,6 @@ export function formatReport(a: any, opts: { json?: boolean } = {}): string {
   const head = '[task-console] ' + a.steps + ' step(s) · ' + a.errors + ' error(s)' +
     (a.tokens ? ' · ~' + a.tokens + ' tokens' : '') + ' · last=' + redact(a.lastEvent)
   if (a.tail.length === 0) return head + '\n  no live events observed yet'
-  const lines = a.tail.map((s, i) => '  [' + s.flag.toUpperCase() + '] ' + redact(s.type))
-  return [head, ...lines].join('\n') + '\nControls: ' + a.controls.join(', ')
+  const lines = a.tail.map((s) => '  [' + s.flag.toUpperCase() + '] ' + redact(s.type))
+  return [head, ...lines].join('\n') + '\nRead-only · no side effects · /task-console --json for machine output'
 }
